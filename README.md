@@ -178,7 +178,7 @@ data and stay under the Arphic Public License. The licence texts are in
   `ZITIE_SCHOOL=1 tools/fetch_data.sh` adds hobby compilations of the mainland
   primary-school books for a copy at home; they carry no licence, are unchecked,
   and never go into the online version.
-- Online, the first visit loads about 16 MB before the first sheet appears;
+- Online, the first visit loads about 9 MB before the first sheet appears;
   after that the browser has it. Profiles and lists stay in that one browser
   and go when its site data is cleared.
 - A sheet saved with *Save PDF* lands in the browser's downloads; printing or
