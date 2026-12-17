@@ -14,6 +14,13 @@ from collections import OrderedDict
 
 from . import pinyin as py, resolve, sheets
 
+# what the program itself is built on, named beside the sources of the data
+CREDITS = [{"name": "ReportLab", "by": "ReportLab Inc.", "what": "writes the PDF",
+            "licence": "BSD", "url": "https://www.reportlab.com/opensource/"}]
+PYODIDE = {"name": "Pyodide", "by": "the Pyodide contributors, Mozilla",
+           "what": "runs the program in this browser", "licence": "MPL 2.0",
+           "url": "https://pyodide.org"}
+
 MAX_PAGES = 40
 PREVIEW_PAGES = 2
 

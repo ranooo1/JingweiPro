@@ -31,7 +31,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 from . import __version__, courses, draw, pinyin as py, sheets
-from .engine import PREVIEW_PAGES, Engine
+from .engine import CREDITS, PREVIEW_PAGES, Engine
 from .printing import PrintError, Printing
 from .store import Store
 
@@ -438,7 +438,7 @@ class Handler(BaseHTTPRequestHandler):
             found = json.loads(built or "[]")
         except ValueError:
             found = []
-        return json.dumps(found + courses.credits(), ensure_ascii=False)
+        return json.dumps(found + CREDITS + courses.credits(), ensure_ascii=False)
 
     def post_print(self, body: dict):
         if not self.printing:

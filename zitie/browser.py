@@ -11,7 +11,7 @@ import json
 from js import jwGet                 # worker.js: the text of a file of this site, or None
 
 from . import __version__, draw, pinyin as py
-from .engine import PREVIEW_PAGES, Engine
+from .engine import CREDITS, PREVIEW_PAGES, PYODIDE, Engine
 from .webstore import WebStore
 
 
@@ -70,5 +70,6 @@ def pinyin(text: str) -> str:
 
 def info() -> str:
     return json.dumps({"version": __version__, "addresses": [], "port": 0, "host": "",
-                       "credits": json.dumps(_meta.get("credits", []), ensure_ascii=False),
+                       "credits": json.dumps(_meta.get("credits", []) + CREDITS + [PYODIDE],
+                                             ensure_ascii=False),
                        "built": _meta.get("built", "")}, ensure_ascii=False)
