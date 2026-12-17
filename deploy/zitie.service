@@ -1,0 +1,20 @@
+[Unit]
+Description=JingweiPro - practice sheets for Chinese characters
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/zitie/serve.py --host 127.0.0.1 --port 8889 --state /var/lib/zitie --public-port 8888 --no-static --print
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+DynamicUser=yes
+StateDirectory=zitie
+Restart=always
+RestartSec=3
+Nice=5
+MemoryMax=450M
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

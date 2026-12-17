@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>JingweiPro</title>
+<meta name="apple-mobile-web-app-title" content="JingweiPro">
+<meta name="application-name" content="JingweiPro">
+<meta name="theme-color" content="#f3ede2">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <header class="top">
+      <a class="logo" href="./" aria-label="JingweiPro">
+        <img src="logo.svg" alt="字帖" width="62" height="32">
+        <span class="wordmark">JingweiPro</span>
+      </a>
+      <div class="topr">
+        <button class="lang who" id="who" type="button"></button>
+        <button class="lang" id="lang" type="button" aria-label="Sprache / Language / 语言"></button>
+      </div>
+    </header>
+
+    <nav class="modes" id="modes" aria-label="Blattart"></nav>
+
+    <section class="content" id="content">
+      <div class="field">
+        <textarea id="text" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="zh-Hans"></textarea>
+        <button class="clear" id="btn-clear" type="button" aria-label="×" hidden>×</button>
+      </div>
+      <div class="row tools">
+        <div class="seg" id="unit" role="group" hidden></div>
+        <span class="spring"></span>
+        <button class="chipbtn" id="btn-books" type="button" hidden></button>
+        <button class="chipbtn" id="btn-lists" type="button"></button>
+      </div>
+      <div class="chips" id="chips" aria-live="polite"></div>
+    </section>
+
+    <section class="drawer opt" id="d-sheet" aria-labelledby="tab-sheet">
+      <div class="grab" data-close></div>
+      <div class="controls" id="c-sheet"></div>
+    </section>
+
+    <section class="drawer opt" id="d-grid" aria-labelledby="tab-grid">
+      <div class="grab" data-close></div>
+      <div class="controls" id="c-grid"></div>
+    </section>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="pages" id="pages"></div>
+    <footer class="about">
+      <span id="addr"></span>
+      <button class="link" id="btn-credits" type="button"></button>
+    </footer>
+  </main>
+</div>
+
+<footer class="dock" id="dock">
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="dockrow">
+    <button class="tab" id="tab-sheet" data-drawer="d-sheet" type="button" aria-expanded="false"></button>
+    <button class="tab" id="tab-grid" data-drawer="d-grid" type="button" aria-expanded="false"></button>
+    <button class="print" id="btn-print" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z" fill="var(--card)"/></svg>
+    </button>
+    <a class="go" id="pdf" target="_blank" rel="noopener" aria-disabled="true">PDF</a>
+  </div>
+</footer>
+
+<section class="viewer" id="viewer" role="dialog" aria-modal="true" hidden>
+  <header class="vbar">
+    <button class="vback" id="v-back" type="button"></button>
+    <span class="vinfo" id="v-info"></span>
+  </header>
+  <div class="vpages" id="v-pages"></div>
+  <footer class="vdock">
+    <p class="status" id="v-status" aria-live="polite"></p>
+    <div class="dockrow">
+      <button class="vbtn" id="v-print" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z" fill="var(--card)"/></svg>
+        <span id="v-print-l"></span>
+      </button>
+      <a class="go" id="v-save"></a>
+    </div>
+  </footer>
+</section>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="drawer modal" id="d-edit" role="dialog" aria-modal="true" hidden>
+  <div class="grab" data-close></div>
+  <div class="edit">
+    <div class="edit-zi" id="e-zi" lang="zh-Hans"></div>
+    <div class="edit-fields">
+      <label><span id="e-lp"></span>
+        <input id="e-p" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </label>
+      <div class="alts" id="e-alts"></div>
+      <label><span id="e-lm"></span>
+        <input id="e-m" type="text" autocomplete="off">
+      </label>
+    </div>
+  </div>
+  <div class="row end">
+    <button class="chipbtn quiet" id="e-reset" type="button"></button>
+    <button class="chipbtn solid" id="e-ok" type="button"></button>
+  </div>
+</section>
+
+<section class="drawer modal tall" id="d-books" role="dialog" aria-modal="true" hidden>
+  <div class="grab" data-close></div>
+  <div class="seg src" id="b-kind" role="group"></div>
+  <div class="terms" id="b-terms"></div>
+  <div class="lessons" id="b-lessons"></div>
+  <div class="row end">
+    <span class="count" id="b-count"></span>
+    <button class="chipbtn solid" id="b-ok" type="button"></button>
+  </div>
+</section>
+
+<section class="drawer modal" id="d-who" role="dialog" aria-modal="true" hidden>
+  <div class="grab" data-close></div>
+  <div class="lessons" id="w-list"></div>
+  <div class="row save">
+    <input id="w-name" type="text" autocomplete="off" maxlength="24" enterkeyhint="done">
+    <button class="chipbtn solid" id="w-add" type="button">+</button>
+  </div>
+</section>
+
+<section class="drawer modal tall" id="d-lists" role="dialog" aria-modal="true" hidden>
+  <div class="grab" data-close></div>
+  <div class="row save">
+    <input id="l-name" type="text" autocomplete="off" maxlength="60">
+    <button class="chipbtn solid" id="l-save" type="button"></button>
+  </div>
+  <div class="lessons" id="l-items"></div>
+</section>
+
+<section class="drawer modal" id="d-print" role="dialog" aria-modal="true" hidden>
+  <div class="grab" data-close></div>
+  <div class="printer" id="p-name"></div>
+  <div class="alts" id="p-list" hidden></div>
+  <div class="controls" id="p-ctl"></div>
+  <div class="row end">
+    <span class="count" id="p-count"></span>
+    <button class="chipbtn solid" id="p-ok" type="button"></button>
+  </div>
+</section>
+
+<section class="drawer modal tall" id="d-credits" role="dialog" aria-modal="true" hidden>
+  <div class="grab" data-close></div>
+  <div class="credits" id="credits"></div>
+</section>
+
+<script src="config.js"></script>
+<script src="local.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# ipptool test file: what is job $jobid doing?  ipptool -tv -d jobid=12 ipp://localhost/printers/NAME job.test
+{
+	NAME "Get-Job-Attributes"
+	OPERATION Get-Job-Attributes
+	GROUP operation-attributes-tag
+	ATTR charset attributes-charset utf-8
+	ATTR naturalLanguage attributes-natural-language en
+	ATTR uri printer-uri $uri
+	ATTR integer job-id $jobid
+	STATUS successful-ok
+}

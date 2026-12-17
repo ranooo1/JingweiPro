@@ -1,0 +1,29 @@
+#!/bin/sh
+# Stand-in for CUPS' ipptool: printer attributes, or the state of a job kept by the fake lp.
+# A job is "processing" for ZITIE_FAKE_SECONDS (default 3) and "completed" after that.
+spool="${ZITIE_FAKE_SPOOL:-${TMPDIR:-/tmp}/zitie-fakecups}"
+job=""
+for a in "$@"; do
+  case "$a" in jobid=*) job="${a#jobid=}" ;; esac
+  last="$a"
+done
+case "$last" in
+  *job.test)
+    [ -f "$spool/$job.time" ] || { echo "job not found" >&2; exit 1; }
+    age=$(( $(date +%s) - $(cat "$spool/$job.time") ))
+    if [ "$age" -lt "${ZITIE_FAKE_SECONDS:-3}" ]; then
+      echo "        job-state (enum) = processing"
+      echo "        job-state-reasons (keyword) = job-printing"
+    else
+      echo "        job-state (enum) = completed"
+      echo "        job-state-reasons (keyword) = job-completed-successfully"
+    fi ;;
+  *)
+    echo "        printer-is-accepting-jobs (boolean) = true"
+    echo "        printer-state (enum) = idle"
+    echo "        printer-make-and-model (textWithoutLanguage) = Testdrucker 3000 series, driverless, cups-filters 1.28.17"
+    echo "        sides-supported (1setOf keyword) = one-sided,two-sided-long-edge,two-sided-short-edge"
+    # like the real thing on a driverless queue: all attributes, a complaint, and exit 1
+    echo "        Duplicate \"sides-default\" attribute in printer-attributes-tag group"
+    exit 1 ;;
+esac

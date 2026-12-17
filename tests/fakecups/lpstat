@@ -1,0 +1,8 @@
+#!/bin/sh
+# Stand-in for CUPS' lpstat: one printer that exists only here. Used by the tests
+# and by the local preview, so that neither can reach a real printer.
+case "$*" in
+  "-e") echo "Test_Printer" ;;
+  "-d") echo "system default destination: Test_Printer" ;;
+  "-p") echo "printer Test_Printer is idle.  enabled since Thu Dec 17 10:13:11 2026" ;;
+esac

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Stand-in for CUPS' lp: keeps the job in a folder instead of printing it.
+spool="${ZITIE_FAKE_SPOOL:-${TMPDIR:-/tmp}/zitie-fakecups}"
+mkdir -p "$spool"
+n=$(( $(ls "$spool" | grep -c '\.args$') + 1 ))
+for a in "$@"; do printf '%s\n' "$a"; done > "$spool/$n.args"
+cat > "$spool/$n.pdf"
+date +%s > "$spool/$n.time"
+echo "request id is Test_Printer-$n (1 file(s))"

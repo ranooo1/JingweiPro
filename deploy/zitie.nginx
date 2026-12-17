@@ -1,0 +1,37 @@
+# JingweiPro - practice sheets for Chinese characters, for phones on the home network.
+# Static files come from here; /api/ and /pdf/ go to the Python service on 127.0.0.1:8889.
+server {
+    listen 8888;
+    root /opt/zitie/web;
+    index index.html;
+    access_log off;
+    client_max_body_size 300k;
+
+    gzip on;
+    gzip_proxied any;
+    gzip_min_length 600;
+    gzip_vary on;
+    gzip_types text/css application/javascript application/json image/svg+xml font/ttf application/x-font-ttf;
+
+    location = / { add_header Cache-Control "no-cache"; try_files /index.html =404; }
+    location ~* \.(?:html|js|css)$ { add_header Cache-Control "no-cache"; }
+    location ~* \.(?:svg|png)$ { add_header Cache-Control "public, max-age=86400"; }
+    location ^~ /fonts/ {
+        alias /opt/zitie/zitie/fonts/;
+        types { font/ttf ttf; text/plain txt; }
+        add_header Cache-Control "public, max-age=604800";
+    }
+    location ^~ /api/ {
+        proxy_pass http://127.0.0.1:8889;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_read_timeout 60s;
+    }
+    location ^~ /pdf/ {
+        proxy_pass http://127.0.0.1:8889;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_read_timeout 60s;
+    }
+    location = /healthz { proxy_pass http://127.0.0.1:8889; }
+}

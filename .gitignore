@@ -1,0 +1,11 @@
+.venv/
+vendor-data/
+data/*.sqlite
+__pycache__/
+*.pyc
+out/
+.DS_Store
+state/
+vendor-web/
+site/
+zitie/courses.json
